@@ -50,8 +50,8 @@ class mf_log
 			#################
 			$result = $wpdb->get_results($wpdb->prepare("SELECT ID FROM ".$wpdb->posts." WHERE post_type = %s AND (
 				post_status = %s AND post_modified < DATE_SUB(NOW(), INTERVAL 1 MONTH)
-				OR post_status = %s AND post_modified < DATE_SUB(NOW(), INTERVAL 2 WEEK)
-				OR post_status = %s AND post_modified < DATE_SUB(NOW(), INTERVAL 1 YEAR)
+				OR post_status = %s AND post_password = '' AND post_modified < DATE_SUB(NOW(), INTERVAL 2 WEEK)
+				OR post_status = %s AND post_password = '' AND post_modified < DATE_SUB(NOW(), INTERVAL 1 YEAR)
 			) LIMIT 0, 1000", $this->post_type, 'publish', 'notification', 'ignore'));
 
 			foreach($result as $r)
@@ -351,7 +351,7 @@ class mf_log
 
 		$last_viewed = date("Y-m-d H:i:s", strtotime(get_user_meta(get_current_user_id(), 'meta_log_viewed', true)));
 
-		$result = $wpdb->get_results($wpdb->prepare("SELECT ID FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_modified > %s", $this->post_type, 'publish', $last_viewed));
+		$result = $wpdb->get_results($wpdb->prepare("SELECT ID FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND post_modified > %s", $this->post_type, 'publish', $last_viewed));
 		$rows = $wpdb->num_rows;
 
 		if($rows > 0)
@@ -408,7 +408,7 @@ class mf_log
 
 		if(IS_ADMINISTRATOR)
 		{
-			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_modified FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_modified > %s", $this->post_type, 'publish', $data['cutoff']));
+			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_modified FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND post_modified > %s", $this->post_type, 'publish', $data['cutoff']));
 			$rows = $wpdb->num_rows;
 
 			if($rows > 0)
