@@ -2,9 +2,9 @@
 
 class mf_log
 {
-	var $post_type = __CLASS__;
-	var $ID = "";
-	var $post_status = "";
+	public $post_type = __CLASS__;
+	public $ID = "";
+	public $post_status = "";
 
 	function __construct(){}
 
